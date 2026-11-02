@@ -4,31 +4,7 @@ The host application and the core application are two programs on one base. They
 
 ## 1. Two programs, one base
 
-```mermaid
-flowchart TB
-  subgraph SH["Shared view layer (app/view)"]
-    V1["trxview: skins, route (areas, tabs), footer, splash"]
-    V2["LVGL canvas 960 x 540 on the pixel layer"]
-    V3["cheap redraw: only changed rows"]
-    V4["input: keys of the C64 keyboard or USB keyboard"]
-  end
-  SV["Service layer (coreapp/src): operations, state values and events by name; one executor, a single writer; lifecycle callbacks, a poll task per contributor; libraries (.u2a) register contributions"]
-  subgraph HA["Host application"]
-    H1["one area, no descriptor: rows come from boot.cfg"]
-    H2["boot menu, file browser, edit menu, network"]
-    H3["web page: mailbox to the UI task"]
-  end
-  subgraph CA["Core application, generic"]
-    C1["one image, the core chosen from its ID block"]
-    C2["menus, ROMs, settings, media from the descriptor"]
-    C3["open menu = freeze"]
-  end
-  D["Descriptor of one core (coreapp/cores/NAME.cc): const table of ROMs, settings, media, tasks, file actions, route"]
-  HA -.->|"shared code"| SH
-  CA -.->|"shared code"| SH
-  CA -->|"calls by name"| SV
-  D -->|"checked by desc_check"| CA
-```
+![The two applications on one view layer; the core application adds the service layer and a descriptor](images/framework-layers.png)
 
 Solid arrows are calls, dashed arrows are shared code. Sources: `app/view/trxview.*`, `coreapp/src/`, `coreapp/cores/`, `host-app/software/hostapp/hostui.cc`.
 

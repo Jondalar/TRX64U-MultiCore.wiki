@@ -14,6 +14,8 @@ State of 2026-11-02, `main`, VERSION 0.2.0.
 | [Floorplan](Floorplan) | The XC7A50T floorplan: host region, core region, how much each core uses |
 | [Cores](Cores) | Every machine: kind, source, size, state on the board, what is open |
 | [Screenshots](Screenshots) | 31 screens of the host application and the core application |
+| [Writing a core application](Writing-a-core-application) | Developer guide: the generic core application, the descriptor, settings, ROMs, file types, pads, tests, how the host app differs |
+| [Building your own core](Building-your-own-core) | Developer guide: DFX core or large core, the contract, what the host brings, what can be taken over, return to host, CI, release |
 
 ## Tester release
 

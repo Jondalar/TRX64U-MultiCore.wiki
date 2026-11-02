@@ -4,19 +4,7 @@ This page shows the regions of layer 1 (host, fixed) and layer 2 (core, replacea
 
 ## 1. Regions on the chip
 
-```
- Y149 +----------------------------------------------------------------+
-      | pb_l1, layer 1 (host): top strip, whole width                  |
-      |                         +--------------------------+           |
-      |                         | pb_cpu (RISC-V, caches)  |           |
- Y100 +------------------------------------------------------+---------+
-      |                                      |                         |
-      | pb_l2, layer 2 (core)                | pb_l1, layer 1 (host):  |
-      | one rectangle, 13,600 LUT            | right strip             |
-      | 40 BRAM tiles, 40 DSP                |                         |
-  Y0  +--------------------------------------+-------------------------+
-      X0                                    X50                       X65
-```
+![Slice grid of the XC7A50T: pb_l2 as one rectangle, pb_l1 as an L around it, pb_cpu inside the host](images/floorplan-chip.png)
 
 Schematic, not to scale. The die has 2 x 3 clock regions; layer 2 lies in the lower two rows, left of column 50.
 

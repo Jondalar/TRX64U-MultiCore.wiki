@@ -62,24 +62,7 @@ The firmware keeps one host loaded in the FPGA. Small machines (VIC-20, Atari 80
 
 ### 3.1 Context diagram
 
-```mermaid
-flowchart LR
-  P["Person at the board: keyboard, joystick, USB mouse"]
-  S["HDMI screen, 9 modes"]
-  M["Media: SD card, USB sticks. .cor and .cfw packages, ROMs, libraries .u2a, disk and game images"]
-  N["Network, Ethernet: FTP on port 21, web page and JSON on port 80"]
-  X["External firmware, .cfw: Ultimate firmware 3.15, Commodore 1.1.0, TRX64-Ultimate"]
-  B["Board: C64 Ultimate or Ultimate 64 Elite II. XC7A50T, DDR2, flash, ESP32. Expansion port, IEC, SID sockets"]
-  D["Developer, JTAG: bitstream and app over JTAG, they have priority over the flash"]
-  SYS(["TRX64 Ultimate MultiCore: host (layer 1), cores (layer 2), host app and core app (layer 3)"])
-  P -->|"keys"| SYS
-  SYS -->|"picture, sound"| S
-  M -->|"packages, ROMs, saves"| SYS
-  SYS <-->|"files, status"| N
-  SYS -.->|"IPROG"| X
-  SYS -->|"runs on, pins"| B
-  D -.->|"JTAG"| SYS
-```
+![Context diagram: the system as a black box with person, board, media, network, external firmware, CI and developer](images/arch-context.png)
 
 The system as a black box. Solid arrows are the interfaces in use while the board runs; dashed arrows are delivery paths. External firmware replaces the host when it starts.
 
@@ -103,37 +86,7 @@ Out of scope: two cores at one time, other boards, an FPGA other than the XC7A50
 
 ### 5.0 Level 1: whitebox
 
-```mermaid
-flowchart TB
-  subgraph L3["Layer 3: applications (RISC-V software in DDR2)"]
-    XA["Application of a .cfw: external firmware, runs after IPROG"]
-    CA["Core application, generic: coreapp/, one image for every core. Descriptor, menus, ROMs, media, settings"]
-    HA["Host application: host-app/software/hostapp/. Boot menu, package readers, core start"]
-  end
-  CT{{"Contract: 247 ports, decoupler"}}
-  subgraph L2["Layer 2: core (pb_l2)"]
-    DC["DFX core: 13,600 LUT, 40 block-RAM tiles, swapped by ICAP, cold start every time"]
-    NC["null core: in the flash image, no machine"]
-    RC["c64ref: build only, the host is routed with it"]
-  end
-  subgraph L1["Layer 1: host (pb_l1)"]
-    H1["RISC-V and boot ROM, ICAP loader, decoupler"]
-    H2["DDR2 controller and arbiter"]
-    H3["USB, SD, Ethernet, flash"]
-    H4["pixel layer, scaler, HDMI, audio, JTAG master"]
-  end
-  FL["Flash: 0x000000 host bitstream and null core; 0x220000 host application image; file system with Flash:/boot.cfg and /Flash/legacy/fullcore.bit"]
-  LP["Large core path: large .cor (record 5, full bitstream) or .cfw. The host app writes the bitstream to fullcore.bit, stages the app in DDR2, sets the boot magic and sends IPROG: the whole FPGA is configured from the file. Return: IPROG 0 from the core menu; .cfw: power cycle"]
-  MED["SD card and USB sticks: packages, ROMs, libraries, images. The host app lists only the entries added by hand"]
-  HA -->|"ICAP, DDR2, USB/SD, windows 0x10000000+"| L1
-  CA -->|"register windows"| L2
-  L3 --- CT --- L2
-  L2 <--> L1
-  FL -->|"configure at power-up, boot ROM"| L1
-  MED -->|"package"| HA
-  HA --> LP
-  LP -.->|"replaces layers 1 and 2"| L1
-```
+![Building block view level 1: layers, contract, applications, flash, large core path](images/arch-level1.png)
 
 Level 1. The contract between layer 1 and layer 2 is the only interface into the core partition. The large core path leaves both layers: it configures the whole FPGA from the scratch file.
 
@@ -151,32 +104,7 @@ Level 1. The contract between layer 1 and layer 2 is the only interface into the
 
 ### 5.0b Level 2: inside host and core
 
-```mermaid
-flowchart TB
-  subgraph H["Layer 1: host (pb_l1), pb_cpu inside"]
-    R["RISC-V (rvlite) and boot ROM: pb_cpu with caches runs the applications from DDR2"]
-    IC["ICAP loader and decoupler: ICAPE2 on cpu_clk, byte window, ID 0x7A. core_decouple, dfx_decouple.v"]
-    DD["DDR2 controller and arbiter: clients CPU, pixel layer, core ports c_* and e_* (gated)"]
-    VO["Video out: pix_layer, vic_scaler, overlay, c64_text, TMDS encoder, hdmi_gtp (9 modes)"]
-    AU["Audio: i2s_out, samples from the core"]
-    IO["USB, SD, Ethernet, flash: usb_phy, ultimate_sys. Keyboard, joysticks: app_input"]
-    JT["JTAG debug master: jtag_dbg, rv_dbg. JTAG loads have priority over the flash"]
-    CK["Clocks and pins: MMCM/PLL, I/O buffers, GTP transceivers"]
-    BUS["I/O bus of the host: register windows at 0x10000000 + local address"]
-  end
-  CT{{"Contract: 247 ports, decoupler"}}
-  subgraph C["Layer 2: one DFX core (generic, frame buffer)"]
-    MA["Machine: CPU, video chip, sound chip"]
-    RB["Register block: ID block, caps, build, IRQ. cw_* windows, 24-bit address, 8-bit data"]
-    ME["Memory: block RAM and ROM windows, empty after load, seeded by the app"]
-    FB["Frame-buffer writer: RGB565 pixels into DDR2 through e_*"]
-    MD["Media engines: drive, tape, sector requests, served by the core application"]
-    PA["Pins and audio: connectors raw, IEC levels only, audio samples with audio_sample_en"]
-  end
-  APPS["Seen from the applications. Host app: ICAP window, flash, USB/SD/FAT, boot.cfg, hand-over page 0x03EFF000. Core app: cw_* windows of the core, DDR2 window slots, sector server. Both: pixel layer (LVGL canvas 960 x 540), keyboard events"]
-  H --- CT --- C
-  APPS --> BUS
-```
+![Building block view level 2: inside the host and inside one DFX core](images/arch-level2.png)
 
 Level 2. Left the blocks of the host, right one DFX core; the contract strip between them is drawn once. Names are those of the files in `host/` and `cores/`.
 
@@ -239,23 +167,7 @@ A machine that does not fit the partition (above about 80 % of its LUT or above 
 | Hand-over | Before the jump the host writes a 4 KiB page at 0x03EFF000: the path of the bundle, the core name and version, the host key, the picture mode. |
 | Wrong core | The core application compares the ID block with its descriptor. On a mismatch it reports it and keeps the core held. |
 
-```mermaid
-sequenceDiagram
-  participant F as Flash and FPGA
-  participant B as Boot ROM (in the host)
-  participant A as Host app (from 0x220000)
-  participant M as USB / SD
-  participant U as Screen and user
-  F->>B: 1. configure from 0x000000, RISC-V starts the boot ROM
-  B->>B: 3. JTAG app? (magic 0x1571BABE in DDR2)
-  B->>A: 4. else read the image at 0x220000, run only if the bitstream stamps of flash and FPGA are equal
-  A->>M: 6. mount USB and SD, 7. read Flash:/boot.cfg
-  A->>U: 8. EDID: screen mode, build the menu
-  A->>M: 9. directory entry: size, mtime. 10. package header, under 2.2 KB
-  A->>A: 11. equal to stored: hash ok, else changed / missing
-  A->>U: 12. rows with badges, countdown
-  U->>A: 13. RETURN, or the default entry when the countdown ends
-```
+![Sequence: power-on to the boot menu with the per-start check](images/seq-startup.png)
 
 Sequence of 6.1 and the per-start check of 6.7. The host application shows rows; a difference marks the row "changed" or "missing" and drops nothing.
 
@@ -269,29 +181,7 @@ Sequence of 6.1 and the per-start check of 6.7. The host application shows rows;
 
 > **Caution:** The user can abort with RUN/STOP or Esc only while this is safe. After the ICAP stage the core is loaded but not started. The core stays cut off. The user must pick a core again or switch the board off and on.
 
-```mermaid
-sequenceDiagram
-  participant H as Host app
-  participant P as .cor package (USB / SD)
-  participant I as ICAP and decoupler (host)
-  participant C as Core (pb_l2)
-  participant D as DDR2 trampoline
-  participant A as Core app
-  H->>P: 1. read header, manifest
-  H->>H: 2. contract, host key, stored hash trusted
-  H->>I: 3. ICAP_DC = 1: decouple, wait 10 ms for DDR2 requests in flight
-  I-->>H: 4. status bit read back
-  H->>P: 5. read the partial
-  H->>I: 6. partial through the ICAP window
-  I->>C: 7. configure pb_l2, core in reset
-  H->>H: 8. word count compared
-  H->>I: 9. ICAP_DC = 0: release, cold start
-  H->>D: 10. hand-over page 0x03EFF000, app, trampoline
-  D->>A: 11. copy app to its load address, jump
-  A->>C: 12. read ID block, compare with descriptor
-  A->>C: 13. seed ROMs and settings
-  A->>C: 14. release the machine reset
-```
+![Sequence: DFX swap, core application load and ROM seeding](images/seq-swap.png)
 
 Sequence of 6.2. The core application is loaded by the trampoline after the release; the machine reset stays held by the host until the application releases it.
 
@@ -315,25 +205,7 @@ Sequence of 6.2. The core application is loaded by the trampoline after the rele
 - ROM files are found in `<root>/roms/<folder>` on `/flash, /usb0 to /usb3, /sd`. The names come from the descriptor and are matched without regard to case. A file of the wrong size is reported by name and size.
 - Media images are served to the core as sectors (64-bit offsets) or through window slots with write-back to the file.
 
-```mermaid
-sequenceDiagram
-  participant A as Core app
-  participant B as I/O bus windows (0x10000000 +)
-  participant C as Core (cw_* registers)
-  participant M as Medium (USB / SD files)
-  A->>B: 1. read the ID block
-  B->>C: 2. id, caps, build
-  A->>A: 3. compare with the descriptor
-  A->>M: 4. find ROMs in roms/FOLDER
-  M-->>A: 5. bytes, size checked
-  A->>C: 6. ROM put-operation: bytes into the core
-  A->>C: 7. settings: apply-operations
-  A->>C: 8. release the machine reset
-  Note over A,C: menu open = freeze: the machine stands until it closes
-  C->>A: 9. sector or window-slot request
-  A->>M: 10. read the image, 64-bit offset
-  A-->>C: 11. answer, write-back to the file for window slots
-```
+![Sequence: core application and core](images/seq-app-core.png)
 
 Sequence of 6.4: the core application and the running core.
 
@@ -355,28 +227,7 @@ A core that does not fit the partition comfortably is built flat: the whole FPGA
 - **Run:** The core application starts, seeds ROMs and settings. F8 is *Restart core*: a cold-start line in the core resets every register, the video timing included.
 - **Return:** IPROG with start address 0: the host bitstream loads again.
 
-```mermaid
-sequenceDiagram
-  participant H as Host app
-  participant F as Large .cor / .cfw (USB / SD)
-  participant S as fullcore.bit (flash file)
-  participant K as Clock synthesizers (both CDCE)
-  participant G as FPGA (ICAP)
-  participant A as Core app
-  H->>F: 1. probe: IDCODE, map, header
-  H->>S: 2. compare the bitstream with the file
-  H->>S: 3. write it only if it differs
-  H->>H: 4. stage the app in DDR2 by the map
-  H->>K: 5. factory default into both
-  H->>H: 6. boot magic in DDR2
-  H->>G: 7. IPROG with the flash address of the file
-  S->>G: 8. FPGA configures from the file
-  Note over G: host and partition are gone: the large core is the whole FPGA
-  G->>A: 9. staged app runs
-  A->>G: 10. seed ROMs and settings, release reset
-  A->>G: 11. Return to host menu: IPROG, address 0
-  Note over G: host bitstream loads again from 0x000000. .cfw firmware: power cycle only
-```
+![Sequence: start of a large core and the way back](images/seq-large.png)
 
 Sequence of 6.6. A large core returns by IPROG 0 from the core menu; the application of a .cfw firmware has no return except a power cycle.
 
@@ -406,28 +257,7 @@ Sequence of 6.6. A large core returns by IPROG 0 from the core menu; the applica
 
 ### 7.1 Deployment diagram
 
-```mermaid
-flowchart LR
-  subgraph BUILD["Build pipeline, by change"]
-    PL["plan, lint: diff against the last green run"]
-    L1["Lane: host, c64ref, host app: routes the host with the reference core; host tests, null core, update file"]
-    L2["Lane per DFX core: partial against the cached host, core app"]
-    L3["Lane per large core: flat build of the whole FPGA, core app"]
-    L4["Application lane: host app, core app, parallel host tests"]
-    PK["package: .cor per core (partial and large), update file, checksums"]
-    PL --> L1 & L2 & L3 & L4 --> PK
-  end
-  subgraph BOARD["Board and media"]
-    FL["Flash: 0x000000 host bitstream and null core (null_full.bit); 0x220000 host application image; flash file system: boot.cfg, legacy/fullcore.bit"]
-    SD["SD card / USB stick: ROOT/ or ROOT/cores/: .cor (DFX and large); ROOT/roms/FOLDER/: ROMs, never in a package; ROOT/trx/lib/*.u2a: libraries"]
-    EX["External firmware: .cfw (Ultimate firmware 3.15, Commodore 1.1.0, TRX64-Ultimate)"]
-    HA["Host application (running): lists the entries added by hand, FTP 21, web page 80"]
-  end
-  PK -->|"update file"| FL
-  PK -->|".cor, large .cor"| SD
-  EX --> SD
-  SD -->|"added with F3"| HA
-```
+![Deployment diagram: CI lanes produce packages that reach the board flash, SD card and USB stick](images/deployment.png)
 
 From the CI lanes to the board. A lane runs only on its triggers (8.1); the package collects what the lanes built.
 
