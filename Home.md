@@ -16,10 +16,11 @@ State of 2026-11-02, `main`, VERSION 0.2.0.
 | [Screenshots](Screenshots) | 31 screens of the host application and the core application |
 | [Writing a core application](Writing-a-core-application) | Developer guide: the generic core application, the descriptor, settings, ROMs, file types, pads, tests, how the host app differs |
 | [Building your own core](Building-your-own-core) | Developer guide: DFX core or large core, the contract, what the host brings, what can be taken over, return to host, CI, release |
+| [Using the SDK](Using-the-SDK) | Developer guide, step by step: get the TRX64 SDK, build the example, set up your core's app, check the menu, test, pack the `.cor`, start it on the board |
 
-## Tester release
+## Release
 
-The current tester release is [`t164-c83a83c2`](https://github.com/Jondalar/TRX64U-MultiCore/releases/tag/trx64mc-t164-c83a83c2) (pre-release, 2026-11-02): the host installer (`.cfw` and `.ue2`), 16 cores and `INSTALL.md`, the whole guide for installing, the stick layout and the ROMs. The Commodore 128 is withheld (black picture). The first installer of that release carried the wrong bitstream and left the host menu black; it was replaced the same day. Fixes since then are on `main` and come with the next build: the mode-change question is shown again, every core with a drive has the floppy LED row, the Commodore 128 black picture is fixed, the ZX Spectrum Next board issue is read from the image (`Auto`).
+The current release is [TRX64 MultiCore 0.2.1](https://github.com/Jondalar/TRX64U-MultiCore/releases/tag/v0.2.1) (2026-11-22): the host installer, the cores and `INSTALL.md`. All releases: [Releases](https://github.com/Jondalar/TRX64U-MultiCore/releases).
 
 ## At a glance
 
