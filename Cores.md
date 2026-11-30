@@ -2,14 +2,15 @@
 
 The cores are in four groups. The group tells who looks after a core.
 
-The ROMs, the media and the keys of each core are in the manual, [chapter 11](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md). The packages are on the [Releases](https://github.com/Jondalar/TRX64U-MultiCore/releases) page.
+Per core: **Download** is its file in the [latest release](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest) (a release candidate is on the [Releases](https://github.com/Jondalar/TRX64U-MultiCore/releases) page, not here). **Docs** is its section of the manual, chapter 11: the ROMs, the media and the keys. **Source** is where it is built.
 
 ## Cores owned by TRX64
 
-| Core | File | What it is |
-|---|---|---|
-| Host | the host firmware | The boot menu. It starts all other cores. |
-| TRX64U | `trx64u.cor`, `trx64g.cor` | The C64 with the TRX64 gateware: `trx64u` with the TRX64 menu, `trx64g` with the Ultimate application. Built in the [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) repository. |
+| Core | Download | Docs | Source |
+|---|---|---|---|
+| Host: the boot menu, it starts all other cores | the update file `trx64host_update_<version>.txu` in the [latest release](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest) | [manual, boot menu](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/04-boot-menu.md) | [host](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/host) |
+| TRX64U: the C64 with the TRX64 menu | [trx64u.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/trx64u.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#112-trx64-c64) | [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) |
+| TRX64G: the C64 with the Ultimate application | [trx64g.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/trx64g.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#113-trx64-with-the-ultimate-application-trx64gcor) | [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) |
 
 More TRX64 cores will come into this group.
 
@@ -17,39 +18,39 @@ More TRX64 cores will come into this group.
 
 The Commodore cores and the Amiga cores. This project builds them and looks after them.
 
-| Machine | Core |
-|---|---|
-| Commodore VIC-20 | `vc20` |
-| Commodore PET | `pet` |
-| Commodore 16 / Plus/4 | `c264` |
-| Commodore 128 | `c128` |
-| C64 with SuperCPU | `c64scpu` |
-| Amiga 500 (OCS/ECS, 68000) | `amiga` |
-| Amiga 1200 (AGA, 68020) | `amiga1200` |
+| Machine | Core | Download | Docs | Source |
+|---|---|---|---|---|
+| Commodore VIC-20 | `vc20` | [vc20.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/vc20.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#114-vic-20) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/vc20) |
+| Commodore PET | `pet` | [pet.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/pet.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1119-commodore-pet) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/pet) |
+| Commodore 16 / Plus/4 | `c264` | [c264.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/c264.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#115-commodore-264-c16-plus4) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/c264) |
+| Commodore 128 | `c128` | [c128.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/c128.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1114-commodore-128) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/c128) |
+| C64 with SuperCPU | `c64scpu` | [c64scpu.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/c64scpu.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1120-c64-with-supercpu) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/c64scpu) |
+| Amiga 500 (OCS/ECS, 68000) | `amiga` | [amiga.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/amiga.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#116-amiga-ocsecs-68000) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/amiga) |
+| Amiga 1200 (AGA, 68020) | `amiga1200` | [amiga1200.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/amiga1200.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#117-amiga-1200-aga-68020) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/amiga1200) |
 
 ## Community-managed cores
 
-Their authors build them and look after them, outside this project. This list is the start of a registry.
+Their authors build them and look after them, outside this project. This list is the start of a registry. Docs: the README of the author's repository.
 
-| Core | Author | Source | State |
-|---|---|---|---|
-| TI-99/4A | [OldMan2525](https://github.com/OldMan2525) | a port of [zeldin/Mega99](https://github.com/zeldin/Mega99), pull request [#102](https://github.com/Jondalar/TRX64U-MultiCore/pull/102) | experimental |
-| MERIDIAN | Retro-Modern | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | its own gateware on the Ultimate 64 Elite II board (the board of the C64U) |
-| VIC-X | [NebulaSleuth](https://github.com/NebulaSleuth) | [NebulaSleuth/VIC-X](https://github.com/NebulaSleuth/VIC-X), issue [#149](https://github.com/Jondalar/TRX64U-MultiCore/issues/149) | idea: a C64 core with VIC-X |
+| Core | Author | Download | Docs and source | State |
+|---|---|---|---|---|
+| TI-99/4A | [OldMan2525](https://github.com/OldMan2525) | not released yet | a port of [zeldin/Mega99](https://github.com/zeldin/Mega99), pull request [#102](https://github.com/Jondalar/TRX64U-MultiCore/pull/102) | experimental |
+| MERIDIAN | Retro-Modern | [latest release](https://github.com/Retro-Modern/MERIDIAN_Elite2/releases/latest) | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | its own gateware on the Ultimate 64 Elite II board (the board of the C64U) |
+| VIC-X | [NebulaSleuth](https://github.com/NebulaSleuth) | [latest release](https://github.com/NebulaSleuth/VIC-X/releases/latest) | [NebulaSleuth/VIC-X](https://github.com/NebulaSleuth/VIC-X), issue [#149](https://github.com/Jondalar/TRX64U-MultiCore/issues/149) | idea: a C64 core with VIC-X |
 
 ## Unmanaged / experimental
 
 Ports of open cores and showcases. They come as they are.
 
-| Group | Machine | Core |
-|---|---|---|
-| Consoles | Nintendo Entertainment System | `nes` |
-| | Super Nintendo | `snes` |
-| | SNK Neo Geo (no A/V output: HDMI only) | `neogeo` |
-| Other computers | Apple IIe | `apple2` |
-| | Atari 800 XL | `atari800` |
-| | Amstrad CPC 464 / 664 / 6128 | `cpc` |
-| | ZX Spectrum 48K / 128K | `zx` |
-| | ZX Spectrum Next | `zxnext` |
-| Showcases | DDT Look Ma, No VIC | `ddt_novic` |
-| | DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` |
+| Machine | Core | Download | Docs | Source |
+|---|---|---|---|---|
+| **Consoles:** Nintendo Entertainment System | `nes` | [nes.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/nes.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#119-nintendo-entertainment-system) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/nes) |
+| Super Nintendo | `snes` | [snes.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/snes.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1115-super-nintendo) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/snes) |
+| SNK Neo Geo (no A/V output: HDMI only) | `neogeo` | [neogeo.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/neogeo.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1116-snk-neo-geo) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/neogeo) |
+| **Other computers:** Apple IIe | `apple2` | [apple2.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/apple2.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1110-apple-iie) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/apple2) |
+| Atari 800 XL | `atari800` | [atari800.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/atari800.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#118-atari-800-xl) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/atari800) |
+| Amstrad CPC 464 / 664 / 6128 | `cpc` | [cpc.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/cpc.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1113-amstrad-cpc-464--664--6128) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/cpc) |
+| ZX Spectrum 48K / 128K | `zx` | [zx.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/zx.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1111-zx-spectrum-48k--128k) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/zx) |
+| ZX Spectrum Next | `zxnext` | [zxnext.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/zxnext.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1112-zx-spectrum-next) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/zxnext) |
+| **Showcases:** DDT Look Ma, No VIC | `ddt_novic` | [ddt_novic.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/ddt_novic.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1117-showcase-mandelbrult-and-look-ma-no-vic) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/ddt_novic) |
+| DDT Mandelbrot (mandelbrUlt) | `ddt_mandel` | [ddt_mandel.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/ddt_mandel.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#1117-showcase-mandelbrult-and-look-ma-no-vic) | [source](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/cores/ddt_mandel) |
