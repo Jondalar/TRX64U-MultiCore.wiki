@@ -45,7 +45,7 @@ Ports of open cores and showcases. They come as they are.
 |---|---|---|
 | Consoles | Nintendo Entertainment System | `nes` |
 | | Super Nintendo | `snes` |
-| | SNK Neo Geo | `neogeo` |
+| | SNK Neo Geo (no A/V output: HDMI only) | `neogeo` |
 | Other computers | Apple IIe | `apple2` |
 | | Atari 800 XL | `atari800` |
 | | Amstrad CPC 464 / 664 / 6128 | `cpc` |
