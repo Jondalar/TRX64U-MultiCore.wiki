@@ -10,7 +10,7 @@ Per core: **Download** is its file in the [latest release](https://github.com/Jo
 |---|---|---|---|
 | Host: the boot menu, it starts all other cores | the update file `trx64host_update_<version>.txu` in the [latest release](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest) | [manual, boot menu](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/04-boot-menu.md) | [host](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/host) |
 | TRX64U: the C64 with the TRX64 menu | [trx64u.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/trx64u.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#112-trx64-c64) | [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) |
-| TRX64G: the C64 with the Ultimate application | [trx64g.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/trx64g.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#113-trx64-with-the-ultimate-application-trx64gcor) | [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) |
+| TRX64 Kawari: the C64 with the VIC-II Kawari | [trx64uk.cor](https://github.com/Jondalar/TRX64-Ultimate-Kawari/releases/latest) in the latest release of its project | [TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) | [TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) |
 
 More TRX64 cores will come into this group.
 
