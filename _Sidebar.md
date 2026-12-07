@@ -12,5 +12,6 @@
 - [Writing a core application](Writing-a-core-application)
 - [Building your own core](Building-your-own-core)
 - [Using the SDK](Using-the-SDK)
+- [How to build a patch (.txp)](How-to-build-a-patch-txp)
 
 [Releases](https://github.com/Jondalar/TRX64U-MultiCore/releases)
