@@ -1,6 +1,6 @@
 # How to build a patch (.txp)
 
-This page is for an author who changes the application of a vendor firmware and wants MultiCore users to start it. It is read off the code on `integration` (2026-12-07): [`tools/txp_pack.py`](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/tools/txp_pack.py), `host/app/lib/txp.*` and `host/app/lib/host_core_txp.*`. The design and its decisions are in the spec [T271](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/docs/specs/T271-txp-app-patch.md). Where the spec and the code differ, this page follows the code.
+This page is for an author who changes the application of a vendor firmware and wants MultiCore users to start it. It is read off the code on `integration` (2026-12-07): [`tools/txp_pack.py`](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/tools/txp_pack.py), `host/app/lib/txp.*` and `host/app/lib/host_core_txp.*`. The design and its decisions are in the spec [T271](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/docs/specs/done/T271-txp-app-patch.md). Where the spec and the code differ, this page follows the code.
 
 ## 1. What a .txp is
 
