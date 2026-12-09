@@ -42,6 +42,7 @@ Their authors build them and look after them, outside this project. This list is
 | Defender | [OldMan2525](https://github.com/OldMan2525) | `defender.cor` in [0.3.0 RC3](https://github.com/Jondalar/TRX64U-MultiCore/releases/tag/v0.3.0-rc3) | pull request [#210](https://github.com/Jondalar/TRX64U-MultiCore/pull/210) | Experimental |
 | MERIDIAN | Retro-Modern | [latest release](https://github.com/Retro-Modern/MERIDIAN_Elite2/releases/latest) | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | its own gateware on the Ultimate 64 Elite II board (the board of the C64U) |
 | VIC-X | [NebulaSleuth](https://github.com/NebulaSleuth) | [latest release](https://github.com/NebulaSleuth/VIC-X/releases/latest) | [NebulaSleuth/VIC-X](https://github.com/NebulaSleuth/VIC-X), issue [#149](https://github.com/Jondalar/TRX64U-MultiCore/issues/149) | idea: a C64 core with VIC-X |
+| Atari 2600 | [zdooder](https://github.com/zdooder) | `a2600.cor` [0.0.1](https://github.com/zdooder/trx64u-a2600/releases/download/v0.0.1/a2600.cor) | https://github.com/zdooder/trx64u-a2600/ | Experimental |
 
 ## Unmanaged / experimental
 
