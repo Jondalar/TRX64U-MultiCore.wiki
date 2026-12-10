@@ -14,4 +14,8 @@
 - [Using the SDK](Using-the-SDK)
 - [How to build a patch (.txp)](How-to-build-a-patch-txp)
 
+**Plans**
+
+- [Core Registry (epic T239.4)](Core-Registry-Epic)
+
 [Releases](https://github.com/Jondalar/TRX64U-MultiCore/releases)
