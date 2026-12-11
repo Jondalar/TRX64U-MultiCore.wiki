@@ -11,7 +11,6 @@ Per core: **Download** is its file in the [latest release](https://github.com/Jo
 | Host: the boot menu, it starts all other cores | the update file `trx64host_update_<version>.txu` in the [latest release](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest) | [manual, boot menu](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/04-boot-menu.md) | [host](https://github.com/Jondalar/TRX64U-MultiCore/tree/main/host) |
 | TRX64U: the C64 with the TRX64 menu | [trx64u.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/trx64u.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#112-trx64-c64) | [TRX64-Ultimate](https://github.com/Jondalar/TRX64-Ultimate) |
 | TRX64 Kawari: the C64 with the VIC-II Kawari | [trx64uk.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/trx64uk.cor) | [manual](https://github.com/Jondalar/TRX64U-MultiCore/blob/main/docs/manual/11-cores.md#112-trx64-c64) | [TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) |
-| TRX64 Kawari: the C64 with the VIC-II Kawari | [trx64uk.cor](https://github.com/Jondalar/TRX64-Ultimate-Kawari/releases/latest) in the latest release of its project | [TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) | [TRX64-Ultimate-Kawari](https://github.com/Jondalar/TRX64-Ultimate-Kawari) |
 
 More TRX64 cores will come into this group.
 
@@ -36,8 +35,8 @@ Their authors build them and look after them, outside this project. This list is
 | Core | Author | Download | Docs and source | State |
 |---|---|---|---|---|
 | Commander X16 | [OldMan2525](https://github.com/OldMan2525) | https://github.com/OldMan2525/x16-trx64u/releases/download/v0.2.1.1/x16.cor | https://github.com/OldMan2525/x16-trx64u | Experimental Large core (power-cycle to return to the menu). |
-| Vectrex | [OldMan2525](https://github.com/OldMan2525) | https://github.com/OldMan2525/x16-trx64u/releases/download/v0.2.1/vectrex.cor | https://github.com/OldMan2525/vectrex-trx64u | Experimental Large core (power-cycle to return to the menu). |
-| CPM Plus 3.0 | [OldMan2525](https://github.com/OldMan2525) | [cpm.cor](https://github.com/OldMan2525/cpm-trx64u/releases/latest/cpm.cor) | [docs+source](https://github.com/OldMan2525/cpm-trx64u/) | 0.3.0 Experimental Large core (power-cycle to return to the menu). |
+| Vectrex | [OldMan2525](https://github.com/OldMan2525) | https://github.com/OldMan2525/vectrex-trx64u/releases/download/v0.2.1/vectrex.cor | https://github.com/OldMan2525/vectrex-trx64u | Experimental Large core (power-cycle to return to the menu). |
+| CPM Plus 3.0 | [OldMan2525](https://github.com/OldMan2525) | [cpm.cor](https://github.com/OldMan2525/cpm-trx64u/releases/latest/download/cpm.cor) | [docs+source](https://github.com/OldMan2525/cpm-trx64u/) | 0.3.0 Experimental Large core (power-cycle to return to the menu). |
 | Mac SE | [OldMan2525](https://github.com/OldMan2525) | [macse.cor](https://github.com/OldMan2525/mac68k-trx64u/releases/download/v0.2.1/macse.cor) | [docs+source](https://github.com/OldMan2525/mac68k-trx64u/) | 0.2.1 Experimental Large core (power-cycle to return to the menu). |
 | TI-99/4A | [OldMan2525](https://github.com/OldMan2525) | [ti99.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/ti99.cor) | a port of [zeldin/Mega99](https://github.com/zeldin/Mega99), pull request [#102](https://github.com/Jondalar/TRX64U-MultiCore/pull/102) | Experimental |
 | ColecoVision | [OldMan2525](https://github.com/OldMan2525) | [coleco.cor](https://github.com/Jondalar/TRX64U-MultiCore/releases/latest/download/coleco.cor) | pull request [#209](https://github.com/Jondalar/TRX64U-MultiCore/pull/209) | Experimental |

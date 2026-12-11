@@ -203,7 +203,7 @@ One program serves every core built here, partial and large. The ID block of the
 - The menu is a route of areas: F1 Home, F3 Library, F5 machine, F7 Actions, F8 System. An area without entries is not shown.
 - An open menu is a freeze: the machine stops, and it continues unchanged when the menu closes.
 - A descriptor names ROMs, settings, media slots and tasks. Each action is an operation called by name through one registry and one executor.
-- ROMs are searched in `<root>/roms/<folder>` on the roots `/flash, /usb0 to /usb3, /sd`. A core with several machine variants starts when one complete set is found.
+- Every core reads its ROMs from `roms/` in its own folder beside its `.cor` (`<medium>/cores/<name>/roms/`). A file in an old place (`<root>/roms/<folder>`, a `roms/` beside the `.cor`) is copied there once, checked. A core with several machine variants starts when one complete set is found.
 - Libraries are files `<root>/trx/lib/<name>.u2a`. They load at core start in dependency order. A library whose required capability the core does not have is refused. The Commodore key held while the core starts, or a boot-attempt counter after a failed start, skips all libraries.
 - The Picture, Scale and Smoothing items are added to every frame-buffer core. Picture sets the HDMI mode (the list comes from the screen's EDID), Scale chooses Integer, Fit or Fill. Master volume: SHIFT+ and SHIFT- in the menu, the gain sits in the host. The case LED 1 can show drive activity (T159).
 
@@ -215,25 +215,31 @@ A `.cfw` carries its own application (menus, file manager, REST, cartridge and d
 
 Source: `cores/*/core.toml`. Every core has contract 2. **Experimental** means: the core is not yet in a release set. The pipeline builds and reports it like any other core, and its failure turns the run red. The C64U and TRX64 sources are not listed: the C64 comes as full firmware or as the large `trx64u.cor` and `trx64g.cor` of TRX64-Ultimate. [Cores](Cores) lists every core with its kind and state.
 
-| ID | Name | Kind | Version | Application | Picture path | ROM names (from the user) |
+| ID | Name | Kind | Version | Application | Picture path | ROM names (from the user; manual chapter 12, `ROMS.txt`) |
 |---|---|---|---|---|---|---|
 | c64ref | C64 Reference | build only | 1.0.0 | none | palette raster | none (never shipped) |
 | null | Null core (flash filler) | build only | 1.0.0 | none | none | none |
-| vc20 | VIC-20 | partial | 0.9.0 | generic | frame buffer | vic20 kernal, vic20 basic, vic20 characters |
-| atari800 | Atari 800 XL | partial | 0.0.1 | generic | frame buffer | atarixl.rom |
-| apple2 | Apple IIe | partial | 0.1.0 | generic | frame buffer | apple2e.rom, apple2e-video.rom, diskii.rom |
-| ddt_mandel | DDT Mandelbrot | partial | 0.1.0 | generic | frame buffer | none |
+| atari800 | Atari 800 XL | partial | 0.1.0 | generic | frame buffer | XL OS, BASIC |
+| apple2 | Apple IIe | partial | 0.2.0 | generic | frame buffer | apple2e.rom, apple2e-video.rom; diskii.rom optional |
+| coleco | ColecoVision | partial | 0.1.0 | generic | frame buffer | BIOS |
+| ti99 | TI-99/4A | partial | 0.0.1 | generic | frame buffer | console ROM (two halves), GROM 0, GROM 1 |
+| defender | Defender | partial | 0.1.0 | generic | frame buffer | defender.rom |
 | ddt_novic | DDT Look Ma, No VIC | partial | 0.1.0 | generic | frame buffer | none |
-| amiga | Amiga (OCS/ECS, 68000) | large | 0.2.0 | generic | frame buffer | Kickstart 1.3 |
-| amiga1200 | Amiga 1200 (AGA, 68020) | large | 0.3.0 | generic | frame buffer | Kickstart 3.1 |
-| c128 | Commodore 128 | large | 0.1.0 | generic | frame buffer | boot0.rom (72 KiB system ROM) |
-| c264 | Commodore 264 (C16, Plus/4) | large | 0.1.0 | generic | frame buffer | c16 kernal, c16 basic, plus4 3plus1 |
-| cpc | Amstrad CPC 464 / 664 / 6128 | large | 0.0.1 | generic | frame buffer | cpc os, basic and amsdos for 464, 664, 6128 |
-| zx | ZX Spectrum 48K / 128K | large | 0.0.1 | generic | frame buffer | zx 48.rom, zx 128.rom |
-| zxnext | ZX Spectrum Next | large | 0.0.1 | generic | frame buffer | none; boot ROM in the core, system files on the user's SD image |
-| nes | Nintendo Entertainment System | large | 0.0.1 | generic | frame buffer | none (cartridge image) |
-| snes | Super Nintendo | large | 0.0.1 | generic | frame buffer | none (cartridge image) |
-| neogeo | SNK Neo Geo | large | 0.0.1 | generic | frame buffer | sp-s2.sp1, uni-bios.rom, 000-lo.lo, sfix.sfix |
+| vc20 | VIC-20 | large | 0.4.0 | generic | frame buffer | BASIC, KERNAL, CHAR; 1541 ROM |
+| c128 | Commodore 128 | large | 0.2.0 | generic | frame buffer | C128 system ROM image (or its parts); drive ROMs |
+| c264 | Commodore 264 (C16, Plus/4) | large | 0.2.0 | generic | frame buffer | KERNAL, BASIC; function ROM for the Plus/4 |
+| c64scpu | C64 with SuperCPU | large | 0.2.0 | generic | frame buffer | SuperCPU ROM, BASIC, KERNAL, CHAR; 1541 ROM |
+| pet | Commodore PET | large | 0.2.0 | generic | frame buffer | BASIC, Editor, KERNAL, characters |
+| amiga | Amiga (OCS/ECS, 68000) | large | 0.3.0 | generic | frame buffer | Kickstart |
+| amiga1200 | Amiga 1200 (AGA, 68020) | large | 0.4.0 | generic | frame buffer | Kickstart |
+| cpc | Amstrad CPC 464 / 664 / 6128 | large | 0.1.0 | generic | frame buffer | cpc os, basic and amsdos for 464, 664, 6128 |
+| zx | ZX Spectrum 48K / 128K | large | 0.1.0 | generic | frame buffer | zx 48.rom, zx 128.rom |
+| zxnext | ZX Spectrum Next | large | 0.1.0 | generic | frame buffer | none; boot ROM in the core, system files on the user's SD image |
+| nes | Nintendo Entertainment System | large | 0.1.0 | generic | frame buffer | none (cartridge image) |
+| snes | Super Nintendo | large | 0.1.0 | generic | frame buffer | none (cartridge image); DSP firmware for DSP games |
+| neogeo | SNK Neo Geo | large | 0.0.1 | generic | frame buffer | system ROM (MVS, AES or Universe BIOS), 000-lo.lo, sfix.sfix |
+| ddt_mandel | DDT Mandelbrot (mandelbrUlt) | large | 0.2.0 | generic | frame buffer | none |
+| diag | Port Diagnostics | large | 0.1.0 | generic | frame buffer | none |
 
 > **Note:** ROMs, Kickstart and disk images are never part of a core bundle or a release. The user puts them on the medium.
 
