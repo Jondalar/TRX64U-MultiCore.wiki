@@ -228,10 +228,10 @@ Source: `cores/*/core.toml`. Every core has contract 2. **Experimental** means: 
 | vc20 | VIC-20 | large | 0.4.0 | generic | frame buffer | BASIC, KERNAL, CHAR; 1541 ROM |
 | c128 | Commodore 128 | large | 0.2.0 | generic | frame buffer | C128 system ROM image (or its parts); drive ROMs |
 | c264 | Commodore 264 (C16, Plus/4) | large | 0.2.0 | generic | frame buffer | KERNAL, BASIC; function ROM for the Plus/4 |
-| c64scpu | C64 with SuperCPU | large | 0.2.0 | generic | frame buffer | SuperCPU ROM, BASIC, KERNAL, CHAR; 1541 ROM |
+| c64scpu | C64 with SuperCPU | large | 0.2.1 | generic | frame buffer | SuperCPU ROM, BASIC, KERNAL, CHAR; 1541 ROM |
 | pet | Commodore PET | large | 0.2.0 | generic | frame buffer | BASIC, Editor, KERNAL, characters |
-| amiga | Amiga (OCS/ECS, 68000) | large | 0.3.0 | generic | frame buffer | Kickstart |
-| amiga1200 | Amiga 1200 (AGA, 68020) | large | 0.4.0 | generic | frame buffer | Kickstart |
+| amiga | Amiga (OCS/ECS, 68000) | large | 0.4.0 | generic | frame buffer | Kickstart |
+| amiga1200 | Amiga 1200 (AGA, 68020) | large | 0.5.0 | generic | frame buffer | Kickstart |
 | cpc | Amstrad CPC 464 / 664 / 6128 | large | 0.1.0 | generic | frame buffer | cpc os, basic and amsdos for 464, 664, 6128 |
 | zx | ZX Spectrum 48K / 128K | large | 0.1.0 | generic | frame buffer | zx 48.rom, zx 128.rom |
 | zxnext | ZX Spectrum Next | large | 0.1.0 | generic | frame buffer | none; boot ROM in the core, system files on the user's SD image |
