@@ -13,6 +13,7 @@
 - [Building your own core](Building-your-own-core)
 - [Using the SDK](Using-the-SDK)
 - [How to build a patch (.txp)](How-to-build-a-patch-txp)
+- [Core Registry Flow](Core-Registry-Flow)
 
 **Plans**
 

@@ -1,6 +1,7 @@
 # Core Registry (epic T239.4)
 
-State 2026-12-10: the decisions D1-D18 are taken. The five child specs are PROPOSED. Nothing is built.
+State 2026-12-15: the registry and publishing from the core repositories are live (T239.4.1, T239.4.5, since release 0.3.3); the host's
+client (T239.4.2) is not built. How it runs today: [Core Registry Flow](Core-Registry-Flow). The decisions below are of 2026-12-10.
 
 The epic spec is [T239.4](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/docs/specs/T239.4-registry-tls.md). This page is its summary. The specs are the reference.
 
