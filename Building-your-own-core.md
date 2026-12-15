@@ -1,10 +1,14 @@
 # Building your own core
 
-> This page is a copy of [`docs/dev/core-guide.md`](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/docs/dev/core-guide.md) on `integration`, 2026-11-28. The repository's file is the source.
+> This page is a copy of [`docs/dev/core-guide.md`](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/docs/dev/core-guide.md) on `integration`, 2026-11-28 (the New cores note at the top and section 10's title: 2026-12-15). The repository's file is the source.
 
-This guide is for a developer who adds a machine to the TRX64 MultiCore line: what a core is, which of the two kinds to build (a partial **DFX core**
-or a **large core**), what the host already does for it, what can be taken over, how it gives the machine back, and how it gets into the CI and a
-release. It is read off the code of `main` (2026-11-02). Where a comment and the code disagree, the code is followed and the difference is named at the end.
+**New cores do not go into the MultiCore repository** ([CONTRIBUTING.md, New cores](https://github.com/Jondalar/TRX64U-MultiCore/blob/integration/CONTRIBUTING.md#new-cores)):
+a new core lives in a fork of [trx64-mc/core-example](https://github.com/trx64-mc/core-example), is built and released there, and reaches the boards
+through the [registry](https://github.com/trx64-mc/registry). The example carries its own copy of this guide (`docs/upstream/multicore/core-guide.md`) and
+the guides for a fork (`docs/upstream/fork.md`, `docs/upstream/registry.md`).
+
+This guide describes the cores in the MultiCore tree: what a core is, which of the two kinds it is (a partial **DFX core** or a **large core**), what the
+host already does for it, what can be taken over, how it gives the machine back, and how it gets into the repository's CI and a release. It is read off the code of `main` (2026-11-02). Where a comment and the code disagree, the code is followed and the difference is named at the end.
 
 The software half (the menu, settings, ROM search, pads) is described in [Writing a core application](Writing-a-core-application). A core is both halves: the
 gateware in `cores/<id>/` and the descriptor in `coreapp/cores/<name>.cc`.
@@ -262,7 +266,9 @@ The same rule holds for the application side (guide 1, section 10): a `sed` cont
 - **Release**: made by hand on GitHub, never by the CI (`tools/release_mc.sh`, `tools/make_release_mc.sh`); the host installer is built from the tested `.txu` flash image, never from a bitstream built for another purpose
   (`check_release_flash`). Release text per core: `tools/release_notes_mc.py`.
 
-## 10. Checklist for a new core
+## 10. Checklist for a core in the MultiCore tree
+
+A new core does not go into the MultiCore tree (see the top of this page); this list is for the cores already there.
 
 1. Decide the kind (section 1). Start as DFX unless the machine is known not to fit `pb_l2`.
 2. `cores/<id>/core.toml`, `layer2_<id>.v` with the contract's ports (copy the ports from `cores/null/layer2_null.v` or a small core), `core_sources.tcl`; a register block whose ID is four ASCII bytes; Freeze (`app_stop`, `c64_halt_req`, `mc_halt_s`) and a status bit.
