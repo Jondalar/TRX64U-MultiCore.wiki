@@ -15,7 +15,7 @@ State of 2026-12-15, release 0.3.3.
 | [Cores](Cores) | Every machine: kind, source, size, state on the board, what is open |
 | [Screenshots](Screenshots) | 31 screens of the host application and the core application |
 | [Writing a core application](Writing-a-core-application) | Developer guide: the generic core application, the descriptor, settings, ROMs, file types, pads, tests, how the host app differs |
-| [Building your own core](Building-your-own-core) | Developer guide: DFX core or large core, the contract, what the host brings, what can be taken over, return to host, CI, release |
+| [Building your own core](Building-your-own-core) | Developer guide: large cores, the start from core-example, the contract, what the host brings, the flat build, what can be taken over, return to host, CI, release |
 | [Using the SDK](Using-the-SDK) | Developer guide, step by step: get the TRX64 SDK, build the example, set up your core's app, check the menu, test, pack the `.cor`, start it on the board |
 
 ## Release
