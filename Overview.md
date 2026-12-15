@@ -226,7 +226,7 @@ Source: `cores/*/core.toml`. Every core has contract 2. **Experimental** means: 
 | defender | Defender | partial | 0.1.0 | generic | frame buffer | defender.rom |
 | ddt_novic | DDT Look Ma, No VIC | partial | 0.1.0 | generic | frame buffer | none |
 | vc20 | VIC-20 | large | 0.4.0 | generic | frame buffer | BASIC, KERNAL, CHAR; 1541 ROM |
-| c128 | Commodore 128 | large | 0.2.0 | generic | frame buffer | C128 system ROM image (or its parts); drive ROMs |
+| c128 | Commodore 128 | large | 0.2.1 | generic | frame buffer | C128 system ROM image (or its parts); drive ROMs |
 | c264 | Commodore 264 (C16, Plus/4) | large | 0.2.0 | generic | frame buffer | KERNAL, BASIC; function ROM for the Plus/4 |
 | c64scpu | C64 with SuperCPU | large | 0.2.1 | generic | frame buffer | SuperCPU ROM, BASIC, KERNAL, CHAR; 1541 ROM |
 | pet | Commodore PET | large | 0.2.0 | generic | frame buffer | BASIC, Editor, KERNAL, characters |

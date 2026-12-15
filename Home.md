@@ -2,7 +2,7 @@
 
 One host, n cores, on the Ultimate 64 Elite II and the C64 Ultimate (same board, XC7A50T FPGA). The host stays loaded in the FPGA and starts the machines: small ones as partial cores swapped under the running host, large ones as full bitstreams, the C64 as full firmware. The host application and the core application run on the RISC-V processor of the host and give every core the same menu, the same keys and the same HDMI picture path.
 
-State of 2026-12-13, release 0.3.2.
+State of 2026-12-15, release 0.3.3.
 
 ## Pages
 
@@ -20,7 +20,7 @@ State of 2026-12-13, release 0.3.2.
 
 ## Release
 
-The current release is [TRX64 MultiCore 0.3.2](https://github.com/Jondalar/TRX64U-MultiCore/releases/tag/v0.3.2) (2026-12-13): the host installer, the cores and `INSTALL.md`. All releases: [Releases](https://github.com/Jondalar/TRX64U-MultiCore/releases).
+The current release is [TRX64 MultiCore 0.3.3](https://github.com/Jondalar/TRX64U-MultiCore/releases/tag/v0.3.3) (2026-12-15): the host installer, the cores and `INSTALL.md`. All releases: [Releases](https://github.com/Jondalar/TRX64U-MultiCore/releases).
 
 ## At a glance
 
