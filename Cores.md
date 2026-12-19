@@ -46,6 +46,7 @@ Their authors build them and look after them, outside this project. This list is
 | MERIDIAN | Retro-Modern | [latest release](https://github.com/Retro-Modern/MERIDIAN_Elite2/releases/latest) | [Retro-Modern/MERIDIAN_Elite2](https://github.com/Retro-Modern/MERIDIAN_Elite2) | its own gateware on the Ultimate 64 Elite II board (the board of the C64U) |
 | VIC-X | [NebulaSleuth](https://github.com/NebulaSleuth) | [latest release](https://github.com/NebulaSleuth/VIC-X/releases/latest) | [NebulaSleuth/VIC-X](https://github.com/NebulaSleuth/VIC-X), issue [#149](https://github.com/Jondalar/TRX64U-MultiCore/issues/149) | idea: a C64 core with VIC-X |
 | Atari 2600 | [zdooder](https://github.com/zdooder) | `a2600.cor` [latest](https://github.com/zdooder/trx64u-a2600/releases/latest/) | https://github.com/zdooder/trx64u-a2600/ | Experimental |
+| CBM-II (B-High, B-Low, P500) | [0x444454](https://github.com/0x444454) | `cbm2.cor` [latest](https://github.com/0x444454/cbm2-trx64u/releases/latest/) | https://github.com/0x444454/cbm2-trx64u/ | Experimental (0.1.9 beta) |
 
 ## Unmanaged / experimental
 
