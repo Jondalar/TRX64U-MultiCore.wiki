@@ -30,7 +30,7 @@ The Commodore cores and the Amiga cores. This project builds them and looks afte
 
 ## Community-managed cores
 
-Their authors build them and look after them, outside this project. This list is the start of a registry. Docs: the README of the author's repository.
+Their authors build them and look after them, outside this project. F5 Download installs the cores that are in the [core registry](https://github.com/trx64-mc/registry). Docs: the README of the author's repository.
 
 | Core | Author | Download | Docs and source | State |
 |---|---|---|---|---|

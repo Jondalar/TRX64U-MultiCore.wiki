@@ -82,8 +82,8 @@ sequenceDiagram
 ```
 
 Without the registration a maintainer can still open a pull request by hand (way 1); the team merges it. The example's guides:
-`docs/upstream/fork.md` (section 5) and `docs/upstream/registry.md`. The first outside registration has not happened yet (T239.4.5 S8,
-#371). Rick's TI-99/4A, ColecoVision and Defender go this way (T315, #372).
+`docs/upstream/fork.md` (section 5) and `docs/upstream/registry.md`. OldMan2525's cores are in the registry since 2026-12-18 (Vectrex,
+Intellivision, TI-99/4A, ColecoVision, Defender; T315, #372); release 0.3.5 no longer carries TI-99/4A, ColecoVision and Defender.
 
 ## 3. The board installs a core (T239.4.2, not built)
 

@@ -221,9 +221,9 @@ Source: `cores/*/core.toml`. Every core has contract 2. **Experimental** means: 
 | null | Null core (flash filler) | build only | 1.0.0 | none | none | none |
 | atari800 | Atari 800 XL | partial | 0.1.0 | generic | frame buffer | XL OS, BASIC |
 | apple2 | Apple IIe | partial | 0.2.0 | generic | frame buffer | apple2e.rom, apple2e-video.rom; diskii.rom optional |
-| coleco | ColecoVision | partial | 0.1.0 | generic | frame buffer | BIOS |
-| ti99 | TI-99/4A | partial | 0.0.1 | generic | frame buffer | console ROM (two halves), GROM 0, GROM 1 |
-| defender | Defender | partial | 0.1.0 | generic | frame buffer | defender.rom |
+| coleco | ColecoVision | not built from 0.3.5 (`pipeline = false`, T315): the author's large core comes from the registry | - | generic | frame buffer | BIOS |
+| ti99 | TI-99/4A | not built from 0.3.5 (`pipeline = false`, T315): the author's large core comes from the registry | - | generic | frame buffer | console ROM (two halves), GROM 0, GROM 1 |
+| defender | Defender | not built from 0.3.5 (`pipeline = false`, T315): the author's large core comes from the registry | - | generic | frame buffer | defender.rom |
 | ddt_novic | DDT Look Ma, No VIC | partial | 0.1.0 | generic | frame buffer | none |
 | vc20 | VIC-20 | large | 0.4.0 | generic | frame buffer | BASIC, KERNAL, CHAR; 1541 ROM |
 | c128 | Commodore 128 | large | 0.2.1 | generic | frame buffer | C128 system ROM image (or its parts); drive ROMs |
