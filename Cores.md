@@ -34,9 +34,9 @@ Their authors build them and look after them, outside this project. F5 Download 
 
 | Core | Author | Download | Docs and source | State |
 |---|---|---|---|---|
-| Commander X16 | [OldMan2525](https://github.com/OldMan2525) | [x16.core](https://github.com/OldMan2525/x16-trx64u/releases/download/v0.2.1.1/x16.cor) | [docs+source](https://github.com/OldMan2525/x16-trx64u) | 0.2.1 Experimental |
+| Commander X16 | [OldMan2525](https://github.com/OldMan2525) | [x16.core](https://github.com/OldMan2525/x16-trx64u/releases/latest/download/x16.cor) | [docs+source](https://github.com/OldMan2525/x16-trx64u) | 0.3.5 Experimental |
 | Vectrex | [OldMan2525](https://github.com/OldMan2525) | [vectrex.cor](https://github.com/OldMan2525/vectrex-trx64u/releases/latest/download/vectrex.cor) | [docs+source](https://github.com/OldMan2525/vectrex-trx64u/) | 0.3.3 Experimental |
-| CPM Plus 3.0 | [OldMan2525](https://github.com/OldMan2525) | [cpm.cor](https://github.com/OldMan2525/cpm-trx64u/releases/latest/download/cpm.cor) | [docs+source](https://github.com/OldMan2525/cpm-trx64u/) | 0.3.0 Experimental |
+| CPM Plus 3.0 | [OldMan2525](https://github.com/OldMan2525) | [cpm.cor](https://github.com/OldMan2525/cpm-trx64u/releases/latest/download/cpm.cor) | [docs+source](https://github.com/OldMan2525/cpm-trx64u/) | 0.3.5 Experimental |
 | Mac SE | [OldMan2525](https://github.com/OldMan2525) | [macse.cor](https://github.com/OldMan2525/mac68k-trx64u/releases/download/v0.2.1/macse.cor) | [docs+source](https://github.com/OldMan2525/mac68k-trx64u/) | 0.2.1 Experimental |
 | TI-99/4A | [OldMan2525](https://github.com/OldMan2525) | [ti99.cor](https://github.com/OldMan2525/ti99-trx64u/releases/latest/download/ti99.cor) | [docs+source](https://github.com/OldMan2525/ti99-trx64u/) | 0.3.3 Experimental |
 | Intellivision | [OldMan2525](https://github.com/OldMan2525) | [intv.cor](https://github.com/OldMan2525/intv-trx64u/releases/latest/download/intv.cor) | [docs+source](https://github.com/OldMan2525/intv-trx64u/) | 0.3.4 Experimental |
